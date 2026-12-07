@@ -1,0 +1,9 @@
+# Moteur éditorial — prototype 0.1
+Direction : Skippy. GitHub Actions lance trois appels maximum par exécution : OpenAI rédige, Claude audite, OpenAI révise. Aucun merge, aucune publication, aucune commande exécutée à partir des réponses des modèles. Les résultats sont des artefacts de workflow ; dans un dépôt public, ils peuvent être accessibles au public. Ne jamais fournir de données privées.
+## Configuration
+Dans Settings > Secrets and variables > Actions, créer les secrets OPENAI_API_KEY et ANTHROPIC_API_KEY (clés API de projets dédiés, jamais dans Git). Créer les variables OPENAI_MODEL et ANTHROPIC_MODEL avec des identifiants autorisés sur les comptes API respectifs. Fixer des limites de dépenses et alertes chez les deux fournisseurs avant de démarrer ; les alertes seules ne sont pas des plafonds garantis. Les abonnements chat ne couvrent pas nécessairement les API.
+## Exécution
+Le workflow est manuel par défaut. Une cadence quotidienne à 02:17 UTC peut être activée avec la variable EDITORIAL_ENABLED=true, uniquement après un test et une validation du budget. Pour arrêter : remettre la variable à false, annuler les exécutions en cours et révoquer les clés si nécessaire.
+Un seul cycle à la fois, maximum 3 appels, 9500 tokens de sortie cumulés (hors éventuels détails de facturation propres au modèle), aucun retry automatique, timeout du job. Ceci ne constitue pas un plafond monétaire absolu. Chaque exécution répète la tâche pilote ; ne pas activer la cadence avant d'avoir une file de tâches et un mécanisme de déduplication.
+## Limites
+Pas de recherche web automatisée, pas de vérification juridique indépendante des sources, pas de file persistante, pas de PR automatique. Ajouter un dossier documentaire réellement vérifié avant toute rédaction de référence. Skippy examine les artefacts et décide des suites. Les SDK doivent être verrouillés à des versions testées avant usage régulier.
