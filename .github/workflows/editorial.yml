@@ -1,0 +1,35 @@
+name: Editorial pilot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-pilot
+  cancel-in-progress: false
+jobs:
+  draft:
+    if: github.event_name == 'workflow_dispatch' || vars.EDITORIAL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'openai>=2,<3' 'anthropic>=0.70,<1'
+      - run: python automation/run.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-drafts
+          path: automation-output/
+          retention-days: 7
+          if-no-files-found: error
