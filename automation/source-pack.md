@@ -1,0 +1,3 @@
+# Dossier documentaire pilote — à compléter et valider
+Aucun extrait juridique n'a encore été vérifié pour ce cycle. Point de départ à consulter par un juriste : Constitution fédérale, RS 101, art. 36, https://www.fedlex.admin.ch/eli/cc/1999/404/fr .
+Les agents doivent signaler toutes les propositions juridiques comme à vérifier tant que les passages officiels pertinents et leurs versions n'ont pas été intégrés au dossier. Ne pas inventer d'arrêts. Ajouter ensuite les extraits officiels datés, liens, considérants et métadonnées de licence. Ce dossier ne constitue pas une validation scientifique.
